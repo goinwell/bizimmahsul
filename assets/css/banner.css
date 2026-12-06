@@ -3,7 +3,18 @@
    Video: assets/video/honey-banner.mp4  ·  Poster: assets/video/honey-poster.jpg
    Yeni banner eklemek için .banner-slide bloğunu çoğaltın.
    ============================================================ */
-.banner{position:relative;overflow:hidden;isolation:isolate;background:#2a1606 url("../video/honey-poster.jpg") 40% 60%/cover no-repeat;color:#fff}
+.banner{position:relative;overflow:hidden;color:#fff;background:#2a1606}
+.banner-track{display:flex;transition:transform .8s cubic-bezier(.65,0,.35,1);will-change:transform}
+.banner-item{position:relative;flex:0 0 100%;min-width:0;overflow:hidden;isolation:isolate;background:#2a1606 url("../video/honey-poster.jpg") 40% 60%/cover no-repeat}
+.banner-item--photo{background:#2b2a2c}
+.banner-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-2}
+.banner-item--photo .banner-overlay{background:linear-gradient(90deg,rgba(24,18,12,.88) 0%,rgba(30,22,14,.66) 42%,rgba(30,22,14,.15) 80%,rgba(30,22,14,.05) 100%),linear-gradient(0deg,rgba(24,18,12,.5) 0%,transparent 38%)}
+.banner-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.28);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+.banner-nav:hover{background:rgba(0,0,0,.5)}
+.banner-nav.prev{left:14px}.banner-nav.next{right:14px}
+.banner-dots{position:absolute;left:0;right:0;bottom:18px;z-index:3;display:flex;justify-content:center;gap:10px}
+.banner-dots button{width:11px;height:11px;border-radius:50%;border:1.5px solid #fff;background:transparent;padding:0;cursor:pointer}
+.banner-dots button[aria-selected="true"]{background:#ffc83d;border-color:#ffc83d}
 .banner-media,.banner-video{position:absolute;inset:0;width:100%;height:100%}
 .banner-video{object-fit:cover;object-position:40% 60%;z-index:-2}
 /* Okunabilirlik: soldan koyu kehribar, alttan hafif koyu geçiş */
@@ -27,6 +38,8 @@
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 @media(max-width:900px){
+  .banner-nav{display:none}
+  .banner-item--photo .banner-overlay{background:linear-gradient(180deg,rgba(24,18,12,.9) 0%,rgba(30,22,14,.72) 45%,rgba(30,22,14,.1) 100%)}
   .banner-slide{min-height:clamp(440px,70svh,560px);padding:56px 0}
   /* Mobilde bal damlaları ve petek görünür kalsın */
   .banner-video{object-position:30% 65%}
@@ -38,6 +51,7 @@
 /* Hareket azaltma: video gizlenir, poster görünür */
 @media(prefers-reduced-motion:reduce){
   .banner-video{display:none}
+  .banner-track{transition:none}
   .banner-text *{animation:none!important}
 }
 

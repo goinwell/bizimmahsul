@@ -29,29 +29,66 @@
 <main id="main">
 
 <!-- ===== BANNER: Bal (arka plan videosu). Video: assets/video/honey-banner.mp4, poster: assets/video/honey-poster.jpg ===== -->
-<section class="banner" aria-label="Püren balı">
-  <div class="banner-media" aria-hidden="true">
-    <video class="banner-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/honey-poster.jpg" disablepictureinpicture tabindex="-1">
-      <source src="assets/video/honey-banner.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="banner-overlay" aria-hidden="true"></div>
-
-  <div class="banner-slide">
-    <div class="container banner-grid">
-      <div class="banner-text">
-        <span class="eyebrow">Biga · Çanakkale</span>
-        <h1>Ailemizden sofranıza, <em>doğal püren balı</em></h1>
-        <p class="lead">Koyu renkli, yoğun aromalı püren balı; Biga'dan aile sıcaklığıyla kapınıza.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="urunler.html?kategori=bal">🍯 Balı incele</a>
-          <a class="btn btn-ghost" data-wa target="_blank" rel="noopener" href="#">💬 WhatsApp'tan yaz</a>
+<section class="banner" aria-roledescription="carousel" aria-label="Öne çıkanlar">
+  <div class="banner-track">
+    <!-- Slayt 1: Bal (arka plan videosu) -->
+    <div class="banner-item" role="group" aria-roledescription="slide" aria-label="1 / 2">
+      <div class="banner-media" aria-hidden="true">
+        <video class="banner-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/honey-poster.jpg" disablepictureinpicture tabindex="-1">
+          <source src="assets/video/honey-banner.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="banner-overlay" aria-hidden="true"></div>
+      <div class="banner-slide">
+        <div class="container banner-grid">
+          <div class="banner-text">
+            <span class="eyebrow">Biga · Çanakkale</span>
+            <h1>Ailemizden sofranıza, <em>doğal püren balı</em></h1>
+            <p class="lead">Koyu renkli, yoğun aromalı püren balı; Biga'dan aile sıcaklığıyla kapınıza.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="urunler.html?kategori=bal">🍯 Balı incele</a>
+              <a class="btn btn-ghost" data-wa target="_blank" rel="noopener" href="#">💬 WhatsApp'tan yaz</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Slayt 2: Kahvaltı tabağı (fotoğraf) -->
+    <div class="banner-item banner-item--photo" role="group" aria-roledescription="slide" aria-label="2 / 2">
+      <img class="banner-img" src="assets/img/banner/kahvalti-tabagi.jpg" alt="Susamlı simit, peynir, domates ve çay ile hazırlanmış kahvaltı tabağı" width="700" height="466" loading="lazy">
+      <div class="banner-overlay" aria-hidden="true"></div>
+      <div class="banner-slide">
+        <div class="container banner-grid">
+          <div class="banner-text">
+            <span class="eyebrow">Kahvaltı sofrası</span>
+            <h1>Sofranıza <em>doğal lezzetler</em></h1>
+            <p class="lead">Ev yapımı ve geleneksel ürünlerimizle kahvaltınız daha bereketli olsun.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="urunler.html">Ürünleri gör</a>
+              <a class="btn btn-ghost" data-wa target="_blank" rel="noopener" href="#">💬 WhatsApp'tan yaz</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
+  <button class="banner-nav prev" type="button" aria-label="Önceki banner">‹</button>
+  <button class="banner-nav next" type="button" aria-label="Sonraki banner">›</button>
+  <div class="banner-dots" role="tablist" aria-label="Banner seçimi">
+    <button type="button" role="tab" aria-selected="true" aria-label="Banner 1"></button>
+    <button type="button" role="tab" aria-selected="false" aria-label="Banner 2"></button>
+  </div>
 </section>
 <script>
+/* Banner kaydırıcı: otomatik geçiş, ok/nokta/dokunma kontrolü */
+(function(){var r=document.querySelector(".banner"),t=r.querySelector(".banner-track"),n=t.children.length,i=0,tm,x=null;
+function go(k){i=(k+n)%n;t.style.transform="translateX(-"+i*100+"%)";r.querySelectorAll(".banner-dots button").forEach(function(d,j){d.setAttribute("aria-selected",j===i)});var v=r.querySelector(".banner-video");if(v){if(i===0){v.play&&v.play().catch(function(){})}else v.pause()}}
+function auto(){clearInterval(tm);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)tm=setInterval(function(){go(i+1)},7000)}
+r.querySelector(".prev").onclick=function(){go(i-1);auto()};r.querySelector(".next").onclick=function(){go(i+1);auto()};
+r.querySelectorAll(".banner-dots button").forEach(function(d,j){d.onclick=function(){go(j);auto()}});
+r.addEventListener("touchstart",function(e){x=e.touches[0].clientX},{passive:true});
+r.addEventListener("touchend",function(e){if(x==null)return;var d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50){go(i+(d<0?1:-1));auto()}x=null});
+r.addEventListener("mouseenter",function(){clearInterval(tm)});r.addEventListener("mouseleave",auto);auto()})();
 /* Veri tasarrufu açıksa videoyu yükleme; poster görseli kalır */
 (function(){var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||""))){var v=document.querySelector(".banner-video");if(v){v.removeAttribute("autoplay");v.preload="none";v.innerHTML="";v.load();}}})();
 </script>
