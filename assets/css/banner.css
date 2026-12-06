@@ -1,0 +1,45 @@
+/* ============================================================
+   ANA SAYFA BANNER — Bal (arka plan videosu)
+   Video: assets/video/honey-banner.mp4  ·  Poster: assets/video/honey-poster.jpg
+   Yeni banner eklemek için .banner-slide bloğunu çoğaltın.
+   ============================================================ */
+.banner{position:relative;overflow:hidden;isolation:isolate;background:#2a1606 url("../video/honey-poster.jpg") 40% 60%/cover no-repeat;color:#fff}
+.banner-media,.banner-video{position:absolute;inset:0;width:100%;height:100%}
+.banner-video{object-fit:cover;object-position:40% 60%;z-index:-2}
+/* Okunabilirlik: soldan koyu kehribar, alttan hafif koyu geçiş */
+.banner-overlay{position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(90deg,rgba(38,20,6,.88) 0%,rgba(52,28,6,.68) 42%,rgba(60,32,6,.18) 78%,rgba(60,32,6,.05) 100%),
+    linear-gradient(0deg,rgba(38,20,6,.55) 0%,transparent 38%)}
+
+.banner-slide{display:flex;align-items:center;min-height:clamp(480px,78vh,720px);padding:72px 0}
+.banner-grid{display:block}
+.banner-text{max-width:560px}
+.banner-text .eyebrow{color:#ffd98a;margin-bottom:.9rem;animation:rise .8s .1s both}
+.banner-text h1{font-size:clamp(2.1rem,5vw,3.8rem);margin-bottom:1rem;text-shadow:0 2px 18px rgba(0,0,0,.45);animation:rise .8s .2s both}
+.banner-text h1 em{color:#ffc83d;font-style:italic}
+.banner-text .lead{font-size:1.12rem;color:#fff3da;max-width:480px;margin-bottom:1.6rem;text-shadow:0 1px 10px rgba(0,0,0,.5);animation:rise .8s .35s both}
+.banner-text .hero-cta{animation:rise .8s .5s both}
+.banner-text .btn-primary{background:var(--amber);color:#2a1606}
+.banner-text .btn-primary:hover{background:#ffd36a}
+.banner-text .btn-ghost{border-color:#fff;color:#fff;background:rgba(0,0,0,.18)}
+.banner-text .btn-ghost:hover{background:#fff;color:var(--brown)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+@media(max-width:900px){
+  .banner-slide{min-height:clamp(440px,70svh,560px);padding:56px 0}
+  /* Mobilde bal damlaları ve petek görünür kalsın */
+  .banner-video{object-position:30% 65%}
+  .banner-overlay{background:linear-gradient(180deg,rgba(38,20,6,.9) 0%,rgba(46,24,6,.72) 45%,rgba(60,32,6,.1) 100%)}
+  .banner-slide{align-items:flex-start;min-height:clamp(520px,78svh,640px);padding-top:44px}
+  .banner-video{object-position:35% 80%}
+  .banner-text .lead{font-size:1.02rem}
+}
+/* Hareket azaltma: video gizlenir, poster görünür */
+@media(prefers-reduced-motion:reduce){
+  .banner-video{display:none}
+  .banner-text *{animation:none!important}
+}
+
+/* Yatay taşmayı engelle (sticky header bozulmasın diye clip) */
+body{overflow-x:clip}

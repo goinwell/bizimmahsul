@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/banner.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Bizim Mahsul","url":"https://bizimmahsul.com","telephone":"+905054872601",
 "address":{"@type":"PostalAddress","streetAddress":"Sakarya Mahallesi, Harmanlı Caddesi No: 18 Daire: 8","addressLocality":"Biga","addressRegion":"Çanakkale","addressCountry":"TR"},
@@ -27,24 +28,33 @@
 <div id="site-header"></div>
 <main id="main">
 
-<section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <span class="eyebrow">Biga · Çanakkale</span>
-      <h1>Sofranıza <em>doğal</em> ve ev yapımı lezzetler</h1>
-      <p class="lead">Püren balı, el yapımı mantı ve geleneksel salçalar. Ürünlerimize göz atın, sepetinizi hazırlayın, siparişinizi WhatsApp'tan tek dokunuşla iletin.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="urunler.html">Ürünleri incele</a>
-        <a class="btn btn-ghost" data-wa target="_blank" rel="noopener" href="#">💬 WhatsApp'tan yaz</a>
+<!-- ===== BANNER: Bal (arka plan videosu). Video: assets/video/honey-banner.mp4, poster: assets/video/honey-poster.jpg ===== -->
+<section class="banner" aria-label="Püren balı">
+  <div class="banner-media" aria-hidden="true">
+    <video class="banner-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/honey-poster.jpg" disablepictureinpicture tabindex="-1">
+      <source src="assets/video/honey-banner.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="banner-overlay" aria-hidden="true"></div>
+
+  <div class="banner-slide">
+    <div class="container banner-grid">
+      <div class="banner-text">
+        <span class="eyebrow">Biga · Çanakkale</span>
+        <h1>Ailemizden sofranıza, <em>doğal püren balı</em></h1>
+        <p class="lead">Koyu renkli, yoğun aromalı püren balı; Biga'dan aile sıcaklığıyla kapınıza.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="urunler.html?kategori=bal">🍯 Balı incele</a>
+          <a class="btn btn-ghost" data-wa target="_blank" rel="noopener" href="#">💬 WhatsApp'tan yaz</a>
+        </div>
       </div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <span>🍯</span>
-      <div class="chip c1">Püren balı</div>
-      <div class="chip c2">Ev yapımı</div>
     </div>
   </div>
 </section>
+<script>
+/* Veri tasarrufu açıksa videoyu yükleme; poster görseli kalır */
+(function(){var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||""))){var v=document.querySelector(".banner-video");if(v){v.removeAttribute("autoplay");v.preload="none";v.innerHTML="";v.load();}}})();
+</script>
 
 <div class="trust"><div class="container trust-grid">
   <div class="trust-item"><span class="ic">🌿</span><div><b>Doğal içerik</b><small>Geleneksel yöntemlerle</small></div></div>
